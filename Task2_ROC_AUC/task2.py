@@ -98,8 +98,6 @@ for name, model in models.items():
 
     print(name, "trained successfully")
 
-print("\n===== ROC CURVE AND AUC =====")
-
 plt.figure(figsize=(9, 6))
 
 for name, y_probability in probabilities.items():
@@ -139,8 +137,6 @@ os.makedirs("Task2_Images", exist_ok=True)
 plt.savefig("Task2_Images/roc_curve.png")
 plt.show()
 plt.close()
-
-print("\n===== THRESHOLD WITH AT LEAST 80% RECALL =====")
 
 for name, y_probability in probabilities.items():
 
@@ -207,16 +203,12 @@ plt.ylabel("Precision")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
-
 plt.savefig("Task2_Images/precision_recall_curve.png")
 plt.show()
 plt.close()
-
 results_df = pd.DataFrame(results)
-
 results_df["AUC"] = results_df["AUC"].round(4)
 results_df["F1"] = results_df["F1"].round(4)
-
 print(results_df.to_string(index=False))
 print("1. Use F1 Score when you need to balance precision and recall.")
 print("2. F1 is useful when false positives and false negatives matter.")
